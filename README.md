@@ -1,6 +1,7 @@
 # hardened-mlops-pipeline
 
 [![DevSecOps](https://github.com/jorgemusin2005-droid/hardened-mlops-pipeline/actions/workflows/devsecops.yml/badge.svg)](https://github.com/jorgemusin2005-droid/hardened-mlops-pipeline/actions/workflows/devsecops.yml)
+[![Release v1.0.0](https://img.shields.io/badge/release-v1.0.0-blue.svg)](https://github.com/jorgemusin2005-droid/hardened-mlops-pipeline/releases/tag/v1.0.0)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 El pipeline verifica un artefacto lineal en JSON antes de cargarlo y filtra entradas con señales de manipulación. La inferencia se ejecuta offline en una imagen distroless sin usuario root.
@@ -14,6 +15,15 @@ flowchart LR
     D --> F["Rechazo registrado"]
     E --> G["Resultado auditable"]
 ```
+
+## Imagen publicada en GHCR
+
+```bash
+docker pull ghcr.io/jorgemusin2005-droid/hardened-mlops-pipeline:v1.0.0
+docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges ghcr.io/jorgemusin2005-droid/hardened-mlops-pipeline:v1.0.0 --input examples/clean.jsonl
+```
+
+Procesa el lote limpio incluido y emite una predicción y su resumen JSON. [Paquete en GHCR](https://github.com/jorgemusin2005-droid/hardened-mlops-pipeline/pkgs/container/hardened-mlops-pipeline)
 
 ## Arranque rápido
 
