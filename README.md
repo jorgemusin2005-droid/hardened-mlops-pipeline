@@ -4,6 +4,10 @@
 
 A small offline inference demo that validates a model artifact and input records before scoring. The example uses a linear model stored as JSON and returns a machine-readable count of scored and rejected samples.
 
+![Formatted sample report with one scored record and two rejected records](docs/screenshots/mlops.jpg)
+
+*Visual summary of the CLI output for `examples/samples.jsonl` and `examples/clean.jsonl`. The mixed batch intentionally includes two invalid records. The tool writes JSON results and rejection events.*
+
 ## Architecture
 
 ```mermaid
